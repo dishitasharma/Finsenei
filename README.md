@@ -230,9 +230,6 @@ Never commit your `.env` file or expose database credentials and JWT secrets.
 - Additional financial forecasting and analytical capabilities.
 - Expanded testing and deployment support.
 
-## Author
-
-**Dishita Sharma**
 
 GitHub: [@dishitasharma](https://github.com/dishitasharma)
 
