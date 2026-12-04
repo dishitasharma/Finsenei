@@ -344,9 +344,6 @@ Never commit your `.env` file or expose database credentials and JWT secrets.
 - Expanded testing and deployment support.
 
 
-- GitHub: [@dishitasharma](https://github.com/dishitasharma)
-- Project Repository: [FinSensei](https://github.com/dishitasharma/Finsenei)
-
 ---
 
 <p align="center">
