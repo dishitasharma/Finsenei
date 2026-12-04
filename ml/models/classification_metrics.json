@@ -1,0 +1,180 @@
+{
+    "dataset_size": 357,
+    "training_samples": 285,
+    "testing_samples": 72,
+    "number_of_categories": 8,
+    "selected_model": "calibrated_linear_svm",
+    "cross_validation": {
+        "logistic_regression": {
+            "mean_accuracy": 0.8211,
+            "mean_macro_f1": 0.8202,
+            "macro_f1_std": 0.0526
+        },
+        "calibrated_linear_svm": {
+            "mean_accuracy": 0.8632,
+            "mean_macro_f1": 0.8621,
+            "macro_f1_std": 0.0478
+        }
+    },
+    "test_metrics": {
+        "accuracy": 0.875,
+        "macro_f1": 0.8771
+    },
+    "classification_report": {
+        "Bills & Utilities": {
+            "precision": 0.6363636363636364,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7,
+            "support": 9.0
+        },
+        "Entertainment": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 9.0
+        },
+        "Food & Dining": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.875,
+            "support": 9.0
+        },
+        "Groceries": {
+            "precision": 1.0,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.875,
+            "support": 9.0
+        },
+        "Healthcare": {
+            "precision": 0.8,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8421052631578947,
+            "support": 9.0
+        },
+        "Rent & Housing": {
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.9411764705882353,
+            "support": 9.0
+        },
+        "Shopping": {
+            "precision": 0.8888888888888888,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.8888888888888888,
+            "support": 9.0
+        },
+        "Transport": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1-score": 0.9473684210526315,
+            "support": 9.0
+        },
+        "accuracy": 0.875,
+        "macro avg": {
+            "precision": 0.8906565656565656,
+            "recall": 0.875,
+            "f1-score": 0.8771134330925352,
+            "support": 72.0
+        },
+        "weighted avg": {
+            "precision": 0.8906565656565656,
+            "recall": 0.875,
+            "f1-score": 0.8771134330925352,
+            "support": 72.0
+        }
+    },
+    "confusion_matrix": {
+        "labels": [
+            "Bills & Utilities",
+            "Entertainment",
+            "Food & Dining",
+            "Groceries",
+            "Healthcare",
+            "Rent & Housing",
+            "Shopping",
+            "Transport"
+        ],
+        "values": [
+            [
+                7,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+            ],
+            [
+                0,
+                9,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                2,
+                0,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                1,
+                0,
+                0,
+                7,
+                1,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                8,
+                0,
+                1,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                1,
+                8,
+                0,
+                0
+            ],
+            [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                8,
+                0
+            ],
+            [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                9
+            ]
+        ]
+    }
+}

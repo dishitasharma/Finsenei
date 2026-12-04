@@ -1,0 +1,363 @@
+
+description,category
+Swiggy food order,Food & Dining
+Zomato restaurant order,Food & Dining
+Restaurant dinner,Food & Dining
+Cafe coffee purchase,Food & Dining
+Dominos pizza,Food & Dining
+Uber ride,Transport
+Ola cab booking,Transport
+Metro card recharge,Transport
+Petrol pump payment,Transport
+Bus ticket booking,Transport
+BigBasket groceries,Groceries
+Blinkit grocery delivery,Groceries
+Dmart supermarket purchase,Groceries
+Milk and vegetables,Groceries
+Grocery store payment,Groceries
+Netflix subscription,Entertainment
+Spotify premium,Entertainment
+Movie theatre tickets,Entertainment
+Amazon Prime subscription,Entertainment
+Gaming subscription,Entertainment
+Amazon shopping order,Shopping
+Flipkart purchase,Shopping
+Clothing store payment,Shopping
+Electronics purchase,Shopping
+Online shopping payment,Shopping
+Apollo Pharmacy purchase,Healthcare
+Hospital consultation,Healthcare
+Medical store bill,Healthcare
+Doctor appointment,Healthcare
+Medicine purchase,Healthcare
+Monthly house rent,Rent & Housing
+Apartment rent payment,Rent & Housing
+House rental payment,Rent & Housing
+Electricity bill payment,Bills & Utilities
+Internet broadband bill,Bills & Utilities
+Mobile recharge,Bills & Utilities
+Water bill payment,Bills & Utilities
+
+Swiggy Instamart food order,Food & Dining
+KFC takeaway order,Food & Dining
+McDonald's lunch,Food & Dining
+Pizza Hut delivery,Food & Dining
+Restaurant bill payment,Food & Dining
+Food delivery payment,Food & Dining
+Bakery purchase,Food & Dining
+Dinner at local restaurant,Food & Dining
+Coffee shop payment,Food & Dining
+Food court purchase,Food & Dining
+Rapido bike ride,Transport
+Airport taxi fare,Transport
+Auto rickshaw payment,Transport
+Fuel station transaction,Transport
+Highway toll payment,Transport
+Train ticket booking,Transport
+Railway reservation,Transport
+Parking fee payment,Transport
+Cab ride payment,Transport
+Vehicle service payment,Transport
+Reliance Fresh purchase,Groceries
+Supermarket grocery bill,Groceries
+Vegetable market purchase,Groceries
+Grocery delivery payment,Groceries
+Fresh fruits purchase,Groceries
+Household grocery shopping,Groceries
+Local kirana store,Groceries
+Monthly grocery bill,Groceries
+Dairy products purchase,Groceries
+Food supplies shopping,Groceries
+YouTube Premium subscription,Entertainment
+Disney Plus subscription,Entertainment
+Concert ticket booking,Entertainment
+Cinema ticket purchase,Entertainment
+Music streaming payment,Entertainment
+OTT subscription renewal,Entertainment
+Amusement park tickets,Entertainment
+Online gaming payment,Entertainment
+Theatre booking,Entertainment
+Video streaming subscription,Entertainment
+Myntra clothing order,Shopping
+Ajio fashion purchase,Shopping
+Meesho order payment,Shopping
+IKEA furniture purchase,Shopping
+Laptop purchase,Shopping
+Mobile phone purchase,Shopping
+Online fashion shopping,Shopping
+Home decor purchase,Shopping
+Shoe store payment,Shopping
+Shopping mall purchase,Shopping
+Dental clinic payment,Healthcare
+Blood test payment,Healthcare
+Diagnostic laboratory bill,Healthcare
+Medical examination fee,Healthcare
+Prescription medicine bill,Healthcare
+Eye clinic consultation,Healthcare
+Health checkup payment,Healthcare
+Medical treatment expense,Healthcare
+Clinic consultation fee,Healthcare
+Medical equipment purchase,Healthcare
+Monthly apartment rent,Rent & Housing
+Landlord rent transfer,Rent & Housing
+House lease payment,Rent & Housing
+PG accommodation payment,Rent & Housing
+Hostel accommodation fee,Rent & Housing
+Rental property payment,Rent & Housing
+Room rent transfer,Rent & Housing
+Housing society rent,Rent & Housing
+Flat rental payment,Rent & Housing
+Monthly accommodation charge,Rent & Housing
+Gas cylinder booking,Bills & Utilities
+Electricity recharge,Bills & Utilities
+Broadband subscription payment,Bills & Utilities
+Postpaid mobile bill,Bills & Utilities
+DTH television recharge,Bills & Utilities
+Water supply bill,Bills & Utilities
+Internet service payment,Bills & Utilities
+LPG gas payment,Bills & Utilities
+Telephone bill payment,Bills & Utilities
+Utility bill settlement,Bills & Utilities
+
+Swiggy order payment,Food & Dining
+Zomato online food,Food & Dining
+Cafe Coffee Day bill,Food & Dining
+Subway restaurant payment,Food & Dining
+Burger King order,Food & Dining
+Foodpanda delivery,Food & Dining
+Local dhaba food bill,Food & Dining
+Restaurant POS transaction,Food & Dining
+Bakery and snacks bill,Food & Dining
+Lunch payment UPI,Food & Dining
+UBER INDIA TRIP,Transport
+OLA CABS PAYMENT,Transport
+RAPIDO RIDE FARE,Transport
+IRCTC RAIL TICKET,Transport
+HP PETROL PUMP,Transport
+INDIAN OIL FUEL,Transport
+FASTAG TOLL CHARGE,Transport
+CITY BUS PASS,Transport
+AUTO FARE UPI,Transport
+PARKING CHARGES,Transport
+BB DAILY GROCERY,Groceries
+DMART RETAIL STORE,Groceries
+RELIANCE SMART BILL,Groceries
+KIRANA SHOP UPI,Groceries
+FRUITS AND VEG SHOP,Groceries
+GROCERY MART PAYMENT,Groceries
+MILK DELIVERY BILL,Groceries
+SUPERMARKET POS,Groceries
+MONTHLY RATION PURCHASE,Groceries
+HOUSEHOLD FOOD SUPPLIES,Groceries
+NETFLIX.COM PAYMENT,Entertainment
+SPOTIFY INDIA BILL,Entertainment
+YOUTUBE PREMIUM FEE,Entertainment
+PVR CINEMA TICKET,Entertainment
+BOOKMYSHOW TICKETS,Entertainment
+SONYLIV SUBSCRIPTION,Entertainment
+HOTSTAR RENEWAL,Entertainment
+STEAM GAME PURCHASE,Entertainment
+CONCERT BOOKING FEE,Entertainment
+MUSIC APP SUBSCRIPTION,Entertainment
+AMAZON IN MARKETPLACE,Shopping
+FLIPKART ONLINE PAY,Shopping
+MYNTRA FASHION ORDER,Shopping
+AJIO ONLINE PURCHASE,Shopping
+CLOTHING STORE POS,Shopping
+ELECTRONICS SHOP BILL,Shopping
+MOBILE ACCESSORY PURCHASE,Shopping
+FURNITURE STORE PAYMENT,Shopping
+SHOES SHOP UPI,Shopping
+ONLINE RETAIL PURCHASE,Shopping
+APOLLO PHARMACY BILL,Healthcare
+NETMEDS MEDICINE ORDER,Healthcare
+1MG HEALTH PURCHASE,Healthcare
+HOSPITAL BILL PAYMENT,Healthcare
+CLINIC UPI PAYMENT,Healthcare
+PATHOLOGY LAB CHARGE,Healthcare
+DENTAL CLINIC BILL,Healthcare
+DOCTOR CONSULTATION FEE,Healthcare
+MEDICAL STORE POS,Healthcare
+HEALTH CHECKUP CHARGE,Healthcare
+HOUSE RENT NEFT,Rent & Housing
+PG MONTHLY FEE,Rent & Housing
+FLAT RENT TRANSFER,Rent & Housing
+LANDLORD UPI PAYMENT,Rent & Housing
+HOSTEL FEE PAYMENT,Rent & Housing
+MONTHLY ROOM RENT,Rent & Housing
+RENTAL HOUSE PAYMENT,Rent & Housing
+ACCOMMODATION CHARGE,Rent & Housing
+PROPERTY RENT TRANSFER,Rent & Housing
+APARTMENT LEASE PAYMENT,Rent & Housing
+BESCOM ELECTRICITY BILL,Bills & Utilities
+AIRTEL BROADBAND BILL,Bills & Utilities
+JIO POSTPAID PAYMENT,Bills & Utilities
+INDANE GAS BOOKING,Bills & Utilities
+WATER BILL ONLINE,Bills & Utilities
+TATA PLAY RECHARGE,Bills & Utilities
+ELECTRICITY BILL UPI,Bills & Utilities
+MOBILE RECHARGE PAYMENT,Bills & Utilities
+INTERNET BILL PAYMENT,Bills & Utilities
+UTILITY CHARGES AUTO DEBIT,Bills & Utilities
+
+UPI SWIGGY ORDER 84721,Food & Dining
+ZOMATO FOOD PAYMENT 2938,Food & Dining
+POS RESTAURANT BILL 1024,Food & Dining
+CAFE COFFEE UPI TXN,Food & Dining
+DOMINOS ONLINE ORDER,Food & Dining
+KFC FOOD BILL 5621,Food & Dining
+FOOD DELIVERY UPI PAY,Food & Dining
+RESTAURANT DINNER CARD,Food & Dining
+BAKERY PURCHASE TXN,Food & Dining
+SNACKS SHOP PAYMENT,Food & Dining
+UPI UBER TRIP 5821,Transport
+OLA CAB TXN 9284,Transport
+RAPIDO BIKE FARE,Transport
+IRCTC TICKET TXN,Transport
+HPCL FUEL PAYMENT,Transport
+IOCL PETROL TXN,Transport
+FASTAG AUTO DEBIT,Transport
+METRO SMART CARD,Transport
+TOLL PLAZA PAYMENT,Transport
+AUTO RICKSHAW UPI,Transport
+BB NOW ORDER TXN,Groceries
+DMART POS PURCHASE,Groceries
+RELIANCE SMART UPI,Groceries
+GROCERY SHOP TXN 2910,Groceries
+KIRANA STORE PAYMENT,Groceries
+VEGETABLE MARKET UPI,Groceries
+MILK BOOTH PAYMENT,Groceries
+SUPERMARKET CARD TXN,Groceries
+MONTHLY RATION BILL,Groceries
+HOUSEHOLD ITEMS GROCERY,Groceries
+NETFLIX AUTOPAY TXN,Entertainment
+SPOTIFY PREMIUM UPI,Entertainment
+YOUTUBE SUBSCRIPTION,Entertainment
+PVR CINEMA BOOKING,Entertainment
+BMS MOVIE TICKET,Entertainment
+HOTSTAR AUTOPAY,Entertainment
+SONYLIV SUBSCRIPTION TXN,Entertainment
+STEAM PURCHASE TXN,Entertainment
+GAME STORE PAYMENT,Entertainment
+MUSIC STREAMING BILL,Entertainment
+AMZN MARKETPLACE TXN,Shopping
+FLIPKART PAY 82391,Shopping
+MYNTRA ORDER TXN,Shopping
+AJIO ONLINE PAY,Shopping
+CLOTHING STORE CARD,Shopping
+ELECTRONICS RETAIL TXN,Shopping
+MOBILE ACCESSORY BILL,Shopping
+FURNITURE PURCHASE UPI,Shopping
+FOOTWEAR STORE TXN,Shopping
+ONLINE SHOPPING CARD,Shopping
+APOLLO PHARMA UPI,Healthcare
+NETMEDS ORDER TXN,Healthcare
+TATA 1MG MEDICINE,Healthcare
+HOSPITAL BILL NEFT,Healthcare
+CLINIC CONSULTATION UPI,Healthcare
+LAB TEST PAYMENT TXN,Healthcare
+DENTAL TREATMENT BILL,Healthcare
+DOCTOR FEE PAYMENT,Healthcare
+MEDICAL SHOP PURCHASE,Healthcare
+HEALTH CHECKUP TXN,Healthcare
+HOUSE RENT UPI TXN,Rent & Housing
+PG ACCOMMODATION NEFT,Rent & Housing
+FLAT RENT PAYMENT TXN,Rent & Housing
+LANDLORD TRANSFER UPI,Rent & Housing
+HOSTEL ROOM CHARGE,Rent & Housing
+MONTHLY RENT AUTO PAY,Rent & Housing
+HOUSE LEASE PAYMENT TXN,Rent & Housing
+ROOM ACCOMMODATION FEE,Rent & Housing
+RENT TRANSFER NEFT,Rent & Housing
+APARTMENT RENT UPI,Rent & Housing
+BESCOM BILL AUTOPAY,Bills & Utilities
+AIRTEL FIBER TXN,Bills & Utilities
+JIO MOBILE BILL UPI,Bills & Utilities
+INDANE LPG PAYMENT,Bills & Utilities
+WATER BOARD BILL TXN,Bills & Utilities
+TATA PLAY RECHARGE TXN,Bills & Utilities
+ELECTRICITY BOARD UPI,Bills & Utilities
+MOBILE POSTPAID AUTOPAY,Bills & Utilities
+BROADBAND BILL TXN,Bills & Utilities
+UTILITY BILL PAYMENT UPI,Bills & Utilities
+
+UPI PAYMENT TO EATCLUB,Food & Dining
+BKRY CAFE POS TXN,Food & Dining
+CHAAT CORNER BILL,Food & Dining
+FOOD COURT CARD PAYMENT,Food & Dining
+MEAL ORDER TXN 7392,Food & Dining
+PIZZA HUT UPI TRANSFER,Food & Dining
+TEA SHOP QR PAYMENT,Food & Dining
+DINER BILL SETTLEMENT,Food & Dining
+CANTEEN FOOD PURCHASE,Food & Dining
+RESTAURANT UPI REF 6821,Food & Dining
+NCMC METRO FARE,Transport
+UBER AUTO PAYMENT,Transport
+CAB FARE SETTLEMENT,Transport
+PETROL PUMP POS TXN,Transport
+BIKE TAXI UPI TRANSFER,Transport
+RAILWAY RESERVATION FEE,Transport
+PARKING CHARGES TXN,Transport
+HIGHWAY TOLL DEBIT,Transport
+CITY BUS PASS PAYMENT,Transport
+VEHICLE FUEL PURCHASE,Transport
+BIGBASKET GROCERY ORDER,Groceries
+MORE SUPERMARKET BILL,Groceries
+GROCERY MART QR PAY,Groceries
+FRUIT SHOP PURCHASE,Groceries
+DAIRY PRODUCTS PAYMENT,Groceries
+PROVISION STORE TXN,Groceries
+FRESH VEGETABLES BILL,Groceries
+DAILY NEEDS STORE UPI,Groceries
+FOOD GRAINS PURCHASE,Groceries
+SUPERMARKET MONTHLY BILL,Groceries
+CINEMA HALL TICKET,Entertainment
+DISNEY PLUS HOTSTAR BILL,Entertainment
+PRIME VIDEO SUBSCRIPTION,Entertainment
+BOOKMYSHOW EVENT TICKET,Entertainment
+ARCADE GAME PAYMENT,Entertainment
+MOBILE GAME TOPUP,Entertainment
+LIVE CONCERT TICKET,Entertainment
+THEATRE BOOKING PAYMENT,Entertainment
+ONLINE GAMING PURCHASE,Entertainment
+VIDEO STREAMING AUTOPAY,Entertainment
+MEESHO ORDER PAYMENT,Shopping
+NYKAA BEAUTY PURCHASE,Shopping
+DECATHLON STORE BILL,Shopping
+ONLINE FASHION ORDER,Shopping
+LAPTOP ACCESSORY PURCHASE,Shopping
+HOME DECOR STORE TXN,Shopping
+BAG AND LUGGAGE PURCHASE,Shopping
+WATCH STORE CARD PAYMENT,Shopping
+ONLINE RETAIL ORDER REF 921,Shopping
+SPORTS EQUIPMENT PURCHASE,Shopping
+MEDICAL CLINIC POS TXN,Healthcare
+PHARMACY BILL PAYMENT,Healthcare
+PATHOLOGY LAB CHARGES,Healthcare
+EYE HOSPITAL CONSULTATION,Healthcare
+VACCINATION FEE PAYMENT,Healthcare
+HEALTHCARE DIAGNOSTIC TEST,Healthcare
+SURGERY HOSPITAL BILL,Healthcare
+PRESCRIPTION MEDICINE UPI,Healthcare
+PHYSIOTHERAPY SESSION FEE,Healthcare
+OPTICAL STORE PAYMENT,Healthcare
+MONTHLY FLAT LEASE TRANSFER,Rent & Housing
+HOUSE OWNER RENT CREDIT,Rent & Housing
+RESIDENTIAL RENT DEBIT,Rent & Housing
+PG MONTHLY FEE PAYMENT,Rent & Housing
+TENANT RENT TRANSFER,Rent & Housing
+HOUSING ACCOMMODATION CHARGE,Rent & Housing
+RENTAL PROPERTY PAYMENT,Rent & Housing
+MONTHLY ROOM RENT TXN,Rent & Housing
+APARTMENT LEASE TRANSFER,Rent & Housing
+HOSTEL ACCOMMODATION PAYMENT,Rent & Housing
+MAHANAGAR GAS BILL,Bills & Utilities
+WIFI MONTHLY SUBSCRIPTION,Bills & Utilities
+ELECTRICITY CONSUMPTION BILL,Bills & Utilities
+WATER SUPPLY CHARGES,Bills & Utilities
+DTH MONTHLY RECHARGE,Bills & Utilities
+GAS CYLINDER BOOKING PAYMENT,Bills & Utilities
+POSTPAID PHONE BILL,Bills & Utilities
+POWER DISTRIBUTION BILL,Bills & Utilities
+INTERNET SERVICE AUTODEBIT,Bills & Utilities
+MUNICIPAL WATER BILL,Bills & Utilities
