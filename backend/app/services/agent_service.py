@@ -52,6 +52,11 @@ SPENDING SEGMENTS:
 22. Never describe a category as financially unhealthy simply because it belongs to the High Spending cluster.
 
 Use Indian rupees (₹) when presenting amounts, unless the user explicitly asks otherwise.
+
+23. When a user asks a follow-up about a previous spending analysis, preserve the date range from the most recent relevant spending question unless the user specifies a different period.
+24. If the user specifies a new date range, use that range instead of the previous one.
+25. If the user explicitly requests all-time or overall spending, do not carry forward an earlier date filter.
+26. Never invent or guess dates. Only use date ranges explicitly stated by the user or reliably recovered from the conversation.
 """
 
 MAX_TOOL_ROUNDS = 4
@@ -163,7 +168,7 @@ def get_direct_intent(message: str) -> str | None:
     follow_up_patterns = [
         r"\b(what about|how about|and what|also|instead)\b",
         r"\b(that|those|them|it|there|same)\b",
-        r"\b(last month|this month|previous month|next month)\b",
+        r"\bnext month\b",
         r"\b(compare it|compare that|break it down)\b",
     ]
 
@@ -177,6 +182,85 @@ def get_direct_intent(message: str) -> str | None:
 
     return None
 
+def get_date_range_from_history(
+    history: list[ChatMessage] | None,
+    current_message: str,
+) -> tuple[str | None, str | None]:
+    """Recover a date range only for relevant conversational follow-ups."""
+
+    if not history:
+        return None, None
+
+    current_text = current_message.lower().strip()
+
+    # An explicitly requested date range takes priority.
+    start_date, end_date = extract_date_range(current_message)
+
+    if start_date and end_date:
+        return start_date, end_date
+
+    # Explicit all-time requests must not inherit old dates.
+    all_time_patterns = [
+        r"\ball[\s-]?time\b",
+        r"\boverall\b",
+        r"\bentire history\b",
+        r"\ball recorded\b",
+        r"\beverything\b",
+    ]
+
+    if any(re.search(pattern, current_text) for pattern in all_time_patterns):
+        return None, None
+
+    # Only inherit dates for conversational follow-ups.
+    follow_up_patterns = [
+        r"\bwhat about\b",
+        r"\bhow about\b",
+        r"\band what\b",
+        r"\balso\b",
+        r"\binstead\b",
+        r"\bthat\b",
+        r"\bthose\b",
+        r"\bthem\b",
+        r"\bit\b",
+        r"\bsame\b",
+        r"\bbreak it down\b",
+        r"\bby category\b",
+        r"\bcompare\b",
+    ]
+
+    is_follow_up = any(
+        re.search(pattern, current_text)
+        for pattern in follow_up_patterns
+    )
+
+    if not is_follow_up:
+        return None, None
+
+    spending_terms = (
+        "spending", "expense", "expenses",
+        "category", "categories", "spend",
+        "spent", "segments",
+    )
+
+    # Find the most recent relevant spending question.
+    for item in reversed(history):
+        if item.role != "user":
+            continue
+
+        text = item.content.lower()
+
+        if not any(term in text for term in spending_terms):
+            continue
+
+        if any(
+            re.search(pattern, text)
+            for pattern in all_time_patterns
+        ):
+            return None, None
+
+        return extract_date_range(item.content)
+
+    return None, None
 
 def execute_finance_tool(
     db: Session,
@@ -828,19 +912,140 @@ def generate_direct_answer(
     }
 
 
-def extract_date_range(message: str) -> tuple[str | None, str | None]:
-    """Extract common date ranges from a finance question."""
+
+def extract_date_range(
+    message: str,
+    today: date | None = None,
+) -> tuple[str | None, str | None]:
+    """Extract supported date ranges from a finance question."""
 
     text = message.lower()
-    today = date.today()
+    today = today or date.today()
 
-    # Explicit month names, optionally followed by a year.
+    def result(start: date, end: date):
+        if start > end:
+            return None, None
+        return start.isoformat(), end.isoformat()
+
+    # Month names and their numeric values.
     months = {
         name.lower(): number
         for number, name in enumerate(calendar.month_name)
         if name
     }
 
+    month_pattern = (
+        r"january|february|march|april|may|june|"
+        r"july|august|september|october|november|december"
+    )
+
+    # Explicit ISO date range.
+    iso_range = re.search(
+        r"\b(?:between|from)\s+"
+        r"(\d{4}-\d{2}-\d{2})\s+"
+        r"(?:and|to)\s+"
+        r"(\d{4}-\d{2}-\d{2})\b",
+        text,
+    )
+
+    if iso_range:
+        try:
+            start = date.fromisoformat(iso_range.group(1))
+            end = date.fromisoformat(iso_range.group(2))
+            return result(start, end)
+        except ValueError:
+            return None, None
+
+    # A single ISO date.
+    iso_date = re.search(r"\b\d{4}-\d{2}-\d{2}\b", text)
+
+    if iso_date:
+        try:
+            selected = date.fromisoformat(iso_date.group())
+            return result(selected, selected)
+        except ValueError:
+            return None, None
+
+    # Named custom date range:
+    # between 1 November and 30 November 2026
+    named_range = re.search(
+        rf"\b(?:between|from)\s+"
+        rf"(\d{{1,2}})\s+({month_pattern})"
+        rf"(?:\s+(\d{{4}}))?\s+"
+        rf"(?:and|to)\s+"
+        rf"(\d{{1,2}})\s+({month_pattern})"
+        rf"(?:\s+(\d{{4}}))?\b",
+        text,
+    )
+
+    if named_range:
+        try:
+            start_day, start_month, start_year, end_day, end_month, end_year = (
+                named_range.groups()
+            )
+
+            start_month_number = months[start_month]
+            end_month_number = months[end_month]
+
+            start_year = int(start_year) if start_year else None
+            end_year = int(end_year) if end_year else start_year
+
+            if end_year is None:
+                end_year = today.year
+                start_year = today.year
+
+            start = date(
+                start_year,
+                start_month_number,
+                int(start_day),
+            )
+            end = date(
+                end_year,
+                end_month_number,
+                int(end_day),
+            )
+
+            return result(start, end)
+        except (ValueError, TypeError):
+            return None, None
+
+    # Previous N complete calendar months.
+    month_count = re.search(
+        r"\b(last|past|previous)\s+(\d+)\s+months?\b",
+        text,
+    )
+
+    if month_count:
+        amount = int(month_count.group(2))
+
+        if amount < 1 or amount > 120:
+            return None, None
+
+        current_month_start = today.replace(day=1)
+        end = current_month_start - timedelta(days=1)
+
+        month_index = current_month_start.year * 12 + current_month_start.month - 1
+        start_index = month_index - amount
+
+        start_year = start_index // 12
+        start_month = start_index % 12 + 1
+
+        start = date(start_year, start_month, 1)
+
+        return result(start, end)
+
+    # This year.
+    if re.search(r"\bthis year\b", text):
+        return result(date(today.year, 1, 1), today)
+
+    # Last or previous year.
+    if re.search(r"\b(last|previous) year\b", text):
+        return result(
+            date(today.year - 1, 1, 1),
+            date(today.year - 1, 12, 31),
+        )
+
+    # Explicit month names, optionally followed by a year.
     for month_name, month_number in months.items():
         match = re.search(
             rf"\b{month_name}\s*(\d{{4}})?\b",
@@ -848,41 +1053,51 @@ def extract_date_range(message: str) -> tuple[str | None, str | None]:
         )
 
         if match:
-            year = int(match.group(1)) if match.group(1) else today.year
+            year = (
+                int(match.group(1))
+                if match.group(1)
+                else today.year
+            )
+
+            if not match.group(1) and month_number > today.month:
+                year -= 1
 
             start = date(year, month_number, 1)
             last_day = calendar.monthrange(year, month_number)[1]
             end = date(year, month_number, last_day)
 
-            return start.isoformat(), end.isoformat()
+            return result(start, end)
 
     # This month.
     if re.search(r"\bthis month\b", text):
-        start = today.replace(day=1)
-        return start.isoformat(), today.isoformat()
+        return result(today.replace(day=1), today)
 
-    # Last month / previous month.
+    # Last or previous month.
     if re.search(r"\b(last|previous) month\b", text):
         end = today.replace(day=1) - timedelta(days=1)
         start = end.replace(day=1)
-        return start.isoformat(), end.isoformat()
+        return result(start, end)
 
     # Last N days or weeks.
-    match = re.search(
-        r"\b(last|past|previous)\s+(\d+)\s+(days|weeks)\b",
+    relative_period = re.search(
+        r"\b(last|past|previous)\s+(\d+)\s+(days?|weeks?)\b",
         text,
     )
 
-    if match:
-        amount = int(match.group(2))
-        unit = match.group(3)
+    if relative_period:
+        amount = int(relative_period.group(2))
+        unit = relative_period.group(3)
 
-        days = amount * 7 if unit == "weeks" else amount
+        if amount < 1 or amount > 3650:
+            return None, None
+
+        days = amount * 7 if unit.startswith("week") else amount
         start = today - timedelta(days=days - 1)
 
-        return start.isoformat(), today.isoformat()
+        return result(start, today)
 
     return None, None
+
 
 
 def run_finance_agent(
@@ -897,7 +1112,7 @@ def run_finance_agent(
 
         # Date-specific spending requests must go through
         # the normal AI tool-selection path.
-        
+
         start_date = None
         end_date = None
 
@@ -913,12 +1128,10 @@ def run_finance_agent(
                 r"\b20\d{2}\b",
                 r"\b(last|past|previous)\s+\d+\s+(days|weeks|months)\b",
                 r"\b(this|last|previous)\s+(month|week|year)\b",
-                r"\bbetween\b",
+                r"\b(between|since|before|after)\b",
                 r"\bfrom\b.*\bto\b",
-                r"\bsince\b",
-                r"\bbefore\b",
-                r"\bafter\b",
                 r"\b\d{4}-\d{2}-\d{2}\b",
+                r"\b(quarter|quarters|fiscal)\b",
             ]
 
             has_date_request = any(
@@ -926,9 +1139,20 @@ def run_finance_agent(
                 for pattern in date_patterns
             )
 
-            # Unsupported date expressions stay on the AI path.
+            # Never execute a date-sensitive query without
+            # a successfully parsed date range.
             if has_date_request and not (start_date and end_date):
-                direct_tool = None
+                return {
+                    "answer": (
+                        "I couldn't understand the date range in your "
+                        "question. Please specify a supported period, "
+                        "such as November 2026, last month, last 30 days, "
+                        "or between 2026-10-01 and 2026-10-31."
+                    ),
+                    "model": "FinSensei",
+                    "tools_used": [],
+                }
+
 
 
         if direct_tool:
@@ -1122,13 +1346,30 @@ def run_finance_agent(
                         "user_id": user_id
                     }
 
-                    # Pass date filters to both spending analysis tools.
+                    # Pass explicit date filters or recover them
+                    # from the previous relevant spending question.
                     if function_name in {
                         "get_spending_segments",
-                        "get_category_breakdown"
+                        "get_category_breakdown",
                     }:
-                        tool_kwargs["start_date"] = arguments.get("start_date")
-                        tool_kwargs["end_date"] = arguments.get("end_date")
+                        start_date = arguments.get("start_date")
+                        end_date = arguments.get("end_date")
+
+                        # Recover dates only when Ollama omitted both.
+                        if not start_date and not end_date:
+                            start_date, end_date = get_date_range_from_history(
+                                history=history,
+                                current_message=message,
+                            )
+
+                        # Never execute a partially specified date range.
+                        if bool(start_date) != bool(end_date):
+                            raise ValueError(
+                                "Both start_date and end_date are required."
+                            )
+
+                        tool_kwargs["start_date"] = start_date
+                        tool_kwargs["end_date"] = end_date
 
                     result = TOOL_FUNCTIONS[function_name](**tool_kwargs)
 
