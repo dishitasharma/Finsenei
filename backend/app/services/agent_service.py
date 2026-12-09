@@ -78,11 +78,19 @@ DIRECT_INTENTS = [
         ],
     ),
     (
+        "get_spending_segments",
+        [
+            r"\bspending segments\b",
+            r"\bspending patterns\b",
+        ],
+    ),
+    (
         "get_category_breakdown",
         [
             r"\b(category|categories)\b.*\b(spending|expenses|breakdown)\b",
             r"\b(spending|expenses)\b.*\b(category|categories)\b",
             r"\bwhere (is|does) my money go\b",
+            r"\b(show|display|list)\s+(me\s+)?my\s+(total\s+)?spending\b",
         ],
     ),
     (
@@ -148,13 +156,6 @@ DIRECT_INTENTS = [
             r"\b(financial|money|spending)\s+recommendations\b",
             r"\bhow can i save more\b",
             r"\bways to save money\b",
-        ],
-    ),
-    (
-        "get_spending_segments",
-        [
-            r"\bspending segments\b",
-            r"\bspending patterns\b",
         ],
     ),
 ]
@@ -1106,8 +1107,82 @@ def run_finance_agent(
     message: str,
     history: list[ChatMessage] | None = None,
 ):
+
+    # Fast path: handle clear spending follow-ups without Ollama.
+    normalized_message = message.lower().strip()
+
+    is_category_follow_up = bool(
+        re.search(
+            r"\b(break it down|breakdown)\b.*\b(category|categories)\b",
+            normalized_message,
+        )
+    )
+
+    # Detect explicit date changes, such as "What about October 2026?"
+    has_explicit_date = all(extract_date_range(message))
+
+    is_date_change_follow_up = (
+        has_explicit_date
+        and bool(
+            re.search(
+                r"\b(what about|how about|and what about)\b",
+                normalized_message,
+            )
+        )
+    )
+
+    # Recover the most recent spending intent from earlier user messages.
+    previous_spending_tool = None
+
+    for item in reversed(history or []):
+        if item.role != "user":
+            continue
+
+        previous_intent = get_direct_intent(item.content)
+
+        if previous_intent in {
+            "get_spending_segments",
+            "get_category_breakdown",
+        }:
+            previous_spending_tool = previous_intent
+            break
+
+    # Explicit category follow-ups always request category breakdown.
+    # Date follow-ups preserve the previous spending intent.
+    follow_up_tool = None
+
+    if is_category_follow_up and previous_spending_tool:
+        follow_up_tool = "get_category_breakdown"
+    elif is_date_change_follow_up:
+        follow_up_tool = previous_spending_tool
+
+    if follow_up_tool:
+        start_date, end_date = get_date_range_from_history(
+            history=history,
+            current_message=message,
+        )
+
+        tool_result = execute_finance_tool(
+            db=db,
+            user_id=user_id,
+            tool_name=follow_up_tool,
+            start_date=start_date,
+            end_date=end_date,
+        )
+
+        if follow_up_tool == "get_spending_segments":
+            answer = format_spending_segments(tool_result["data"])
+        else:
+            answer = format_category_breakdown(tool_result["data"])
+
+        return {
+            "answer": answer,
+            "model": "FinSensei",
+            "tools_used": [follow_up_tool],
+        }
+
     # Fast path: skip AI tool selection for clear standalone questions.
-    if not history:
+    if not history or get_direct_intent(message) is not None:
         direct_tool = get_direct_intent(message)
 
         # Date-specific spending requests must go through
@@ -1193,7 +1268,7 @@ def run_finance_agent(
                         "model": "FinSensei",
                         "tools_used": [direct_tool]
                     }
-                
+
                 if direct_tool == "get_category_breakdown":
                     answer = format_category_breakdown(tool_result["data"])
 
@@ -1256,7 +1331,7 @@ def run_finance_agent(
                         "model": "FinSensei",
                         "tools_used": [direct_tool]
                     }
-                
+
                 if direct_tool == "get_financial_health_score":
                     answer = format_financial_health(tool_result["data"])
 
@@ -1333,7 +1408,7 @@ def run_finance_agent(
                 tool_result = {
                     "error": "Requested tool is not available."
                 }
-            else:      
+            else:
                 try:
                     if isinstance(arguments, str):
                         arguments = json.loads(arguments)

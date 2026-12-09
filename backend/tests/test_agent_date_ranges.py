@@ -268,7 +268,15 @@ class TestExtractDateRange(unittest.TestCase):
         from unittest.mock import Mock, patch
         from app.services.agent_service import TOOL_FUNCTIONS
 
-        mock_category_tool = Mock(return_value={"total": 5000})
+        mock_category_tool = Mock(
+            return_value=[
+                {
+                    "category": "Food & Dining",
+                    "amount": 5000,
+                    "percentage": 100.0,
+                }
+            ]
+        )
 
         mock_ollama.side_effect = [
             {
@@ -385,33 +393,23 @@ class TestExtractDateRange(unittest.TestCase):
 
         self.assertEqual(result, (None, None))
 
-    
     @patch("app.services.agent_service.chat_with_ollama")
-    def test_ai_tool_path_inherits_previous_date_range(
+    def test_direct_follow_up_inherits_previous_date_range(
         self,
         mock_ollama,
     ):
         from unittest.mock import Mock, patch
         from app.services.agent_service import TOOL_FUNCTIONS
 
-        mock_category_tool = Mock(return_value={"total": 5000})
-
-        mock_ollama.side_effect = [
-            {
-                "tool_calls": [
-                    {
-                        "function": {
-                            "name": "get_category_breakdown",
-                            "arguments": {},
-                        }
-                    }
-                ]
-            },
-            {
-                "content": "Here is your November category breakdown.",
-                "tool_calls": [],
-            },
-        ]
+        mock_category_tool = Mock(
+            return_value=[
+                {
+                    "category": "Food & Dining",
+                    "amount": 5000,
+                    "percentage": 100.0,
+                }
+            ]
+        )
 
         history = [
             type(
@@ -434,6 +432,7 @@ class TestExtractDateRange(unittest.TestCase):
                 message="Break it down by category",
                 history=history,
             )
+        mock_ollama.assert_not_called()
 
         mock_category_tool.assert_called_once_with(
             db=None,
@@ -447,33 +446,23 @@ class TestExtractDateRange(unittest.TestCase):
             ["get_category_breakdown"],
         )
 
-    
     @patch("app.services.agent_service.chat_with_ollama")
-    def test_ai_tool_path_does_not_inherit_dates_for_all_time(
+    def test_direct_all_time_query_does_not_inherit_previous_dates(
         self,
         mock_ollama,
     ):
         from unittest.mock import Mock, patch
         from app.services.agent_service import TOOL_FUNCTIONS
 
-        mock_category_tool = Mock(return_value={"total": 5000})
-
-        mock_ollama.side_effect = [
-            {
-                "tool_calls": [
-                    {
-                        "function": {
-                            "name": "get_category_breakdown",
-                            "arguments": {},
-                        }
-                    }
-                ]
-            },
-            {
-                "content": "Here is your all-time category breakdown.",
-                "tool_calls": [],
-            },
-        ]
+        mock_category_tool = Mock(
+            return_value=[
+                {
+                    "category": "Food & Dining",
+                    "amount": 5000,
+                    "percentage": 100.0,
+                }
+            ]
+        )
 
         history = [
             type(
@@ -496,6 +485,7 @@ class TestExtractDateRange(unittest.TestCase):
                 message="Show my all-time spending by category",
                 history=history,
             )
+        mock_ollama.assert_not_called()
 
         mock_category_tool.assert_called_once_with(
             db=None,
@@ -509,35 +499,23 @@ class TestExtractDateRange(unittest.TestCase):
             ["get_category_breakdown"],
         )
 
-    
     @patch("app.services.agent_service.chat_with_ollama")
-    def test_ai_tool_path_rejects_incomplete_date_range(
+    def test_direct_routing_rejects_incomplete_date_range(
         self,
         mock_ollama,
     ):
         from unittest.mock import Mock, patch
         from app.services.agent_service import TOOL_FUNCTIONS
 
-        mock_category_tool = Mock(return_value={"total": 5000})
-
-        mock_ollama.side_effect = [
-            {
-                "tool_calls": [
-                    {
-                        "function": {
-                            "name": "get_category_breakdown",
-                            "arguments": {
-                                "start_date": "2026-11-01",
-                            },
-                        }
-                    }
-                ]
-            },
-            {
-                "content": "The date range was incomplete.",
-                "tool_calls": [],
-            },
-        ]
+        mock_category_tool = Mock(
+            return_value=[
+                {
+                    "category": "Food & Dining",
+                    "amount": 5000,
+                    "percentage": 100.0,
+                }
+            ]
+        )
 
         with patch.dict(
             TOOL_FUNCTIONS,
